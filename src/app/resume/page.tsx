@@ -8,10 +8,10 @@ export const metadata: Metadata = {
 
 export default function ResumePage() {
   return (
-    <div className="bg-gradient-to-b from-navy-950 via-navy-900 to-navy-800 pt-24 pb-16">
+    <div className="pt-24 pb-16">
       <div className="mx-auto max-w-5xl px-4">
-        <h1 className="font-display text-3xl text-white sm:text-4xl">Resume</h1>
-        <p className="mt-2 text-navy-100/80">Muhammad Usama Waheed, Frontend AI Engineer</p>
+        <h1 className="font-display text-3xl font-bold text-fg sm:text-4xl">Resume</h1>
+        <p className="mt-2 text-muted">Muhammad Usama Waheed, Frontend AI Engineer</p>
         <ResumeViewer />
       </div>
     </div>

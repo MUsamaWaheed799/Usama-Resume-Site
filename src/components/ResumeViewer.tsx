@@ -100,28 +100,28 @@ export default function ResumeViewer() {
   };
 
   const btn = "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors";
-  const icon = "inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 disabled:opacity-40";
+  const icon = "inline-flex h-9 w-9 items-center justify-center rounded-full bg-chip text-fg hover:bg-line disabled:opacity-40";
 
   return (
     <div className="mt-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white/10 p-3 text-white">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-card p-3 text-fg">
         <div className="flex flex-wrap items-center gap-2">
-          <a href={RESUME_PDF} download className={`${btn} bg-accent hover:bg-blue-500`}><Download size={16} aria-hidden /> Download PDF</a>
-          <button type="button" onClick={print} className={`${btn} bg-white/10 hover:bg-white/20`}><Printer size={16} aria-hidden /> Print Resume</button>
-          <a href={RESUME_PDF} target="_blank" rel="noopener noreferrer" className={`${btn} bg-white/10 hover:bg-white/20`}><ExternalLink size={16} aria-hidden /> Open PDF</a>
+          <a href={RESUME_PDF} download className={`${btn} bg-accent text-white hover:bg-blue-500`}><Download size={16} aria-hidden /> Download PDF</a>
+          <button type="button" onClick={print} className={`${btn} bg-chip hover:bg-line`}><Printer size={16} aria-hidden /> Print Resume</button>
+          <a href={RESUME_PDF} target="_blank" rel="noopener noreferrer" className={`${btn} bg-chip hover:bg-line`}><ExternalLink size={16} aria-hidden /> Open PDF</a>
         </div>
         <div className="flex items-center gap-2" role="group" aria-label="Viewer controls">
           <button type="button" className={icon} aria-label="Previous page" disabled={current <= 1} onClick={() => goTo(current - 1)}><ChevronLeft size={18} /></button>
           <span className="min-w-[4.5rem] text-center text-sm" aria-live="polite">{total ? `${current} / ${total}` : "–"}</span>
           <button type="button" className={icon} aria-label="Next page" disabled={!total || current >= total} onClick={() => goTo(current + 1)}><ChevronRight size={18} /></button>
-          <span className="mx-1 h-5 w-px bg-white/20" aria-hidden />
+          <span className="mx-1 h-5 w-px bg-line" aria-hidden />
           <button type="button" className={icon} aria-label="Zoom out" disabled={zoom <= 0.5} onClick={() => setZoom((z) => Math.max(0.5, +(z - 0.25).toFixed(2)))}><Minus size={18} /></button>
           <span className="min-w-[3rem] text-center text-sm">{Math.round(zoom * 100)}%</span>
           <button type="button" className={icon} aria-label="Zoom in" disabled={zoom >= 2.5} onClick={() => setZoom((z) => Math.min(2.5, +(z + 0.25).toFixed(2)))}><Plus size={18} /></button>
         </div>
       </div>
 
-      <div ref={box} onScroll={onScroll} className="relative mt-4 h-[75vh] overflow-auto rounded-2xl bg-slate-300/90 p-3">
+      <div ref={box} onScroll={onScroll} className="relative mt-4 h-[75vh] overflow-auto rounded-2xl bg-slate-300 dark:bg-slate-700 p-3">
         {failed ? (
           <div className="mx-auto max-w-md rounded-xl bg-white p-6 text-center text-slate-800">
             <p className="font-semibold">The built-in viewer could not load in this browser.</p>

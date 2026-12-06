@@ -4,7 +4,17 @@
 
 html { scroll-behavior: smooth; }
 section[id] { scroll-margin-top: 4.5rem; }
-body { @apply bg-white text-slate-800 antialiased; }
+:root {
+  --page: 255 255 255; --fg: 10 28 68; --body: 51 65 85; --muted: 100 116 139;
+  --card: 241 245 253; --chip: 227 235 250; --line: 218 227 245; --brand: 37 99 235;
+  color-scheme: light;
+}
+.dark {
+  --page: 6 17 43; --fg: 241 245 249; --body: 203 213 225; --muted: 148 163 184;
+  --card: 13 31 71; --chip: 24 50 102; --line: 30 58 110; --brand: 143 178 255;
+  color-scheme: dark;
+}
+body { @apply bg-page text-body antialiased; }
 :focus-visible { outline: 2px solid #2f6bff; outline-offset: 3px; border-radius: 4px; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
